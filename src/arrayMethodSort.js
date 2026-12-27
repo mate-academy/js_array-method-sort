@@ -4,7 +4,7 @@
  * @param {number[]} numbers
  */
 function applyCustomSort(numbers) {
-  numbers.sort = function(compareFn) {
+  numbers.sort2 = function(compareFunction) {
     const values = [];
     let undefinedCount = 0;
 
@@ -13,12 +13,12 @@ function applyCustomSort(numbers) {
         if (this[i] === undefined) {
           undefinedCount++;
         } else {
-          values[values.length] = this[i];
+          values.push(this[i]);
         }
       }
     }
 
-    const compare = compareFn || ((a, b) => {
+    const compare = compareFunction || ((a, b) => {
       const left = String(a);
       const right = String(b);
 
@@ -26,11 +26,7 @@ function applyCustomSort(numbers) {
         return -1;
       }
 
-      if (left > right) {
-        return 1;
-      }
-
-      return 0;
+      return left > right ? 1 : 0;
     });
 
     for (let i = 1; i < values.length; i++) {
@@ -48,17 +44,15 @@ function applyCustomSort(numbers) {
     let index = 0;
 
     for (const value of values) {
-      this[index] = value;
-      index++;
+      this[index++] = value;
     }
 
     for (let i = 0; i < undefinedCount; i++) {
-      this[index] = undefined;
-      index++;
+      this[index++] = undefined;
     }
 
-    for (; index < this.length; index++) {
-      delete this[index];
+    while (index < this.length) {
+      delete this[index++];
     }
 
     return this;
