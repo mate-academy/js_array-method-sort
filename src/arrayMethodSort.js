@@ -1,10 +1,7 @@
 'use strict';
 
-/**
- * @param {number[]} numbers
- */
-function applyCustomSort(numbers) {
-  numbers.sort2 = function(compareFunction) {
+function applyCustomSort() {
+  [].__proto__.sort2 = function(compareFunction) {
     const values = [];
     let undefinedCount = 0;
 
